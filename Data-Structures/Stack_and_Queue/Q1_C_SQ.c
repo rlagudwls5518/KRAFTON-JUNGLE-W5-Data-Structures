@@ -114,14 +114,37 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+// 연결 리스트(Linked-list-based)에 저장된 모든 정수를 큐에 넣으세요.
+// 연결 리스트의 첫 번째 노드를 먼저 큐에 넣고, 그 다음 두 번째 노드, 이런 식으로 진행합니다.
+// 만약 큐가 비어 있지 않다면, 먼저 큐를 비워야 합니다.
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
 	/* add your code here */
-}
+	if (ll == NULL || q == NULL)
+        return;
 
+    ListNode *cur = ll->head;
+    while (cur != NULL) {
+        enqueue(q, cur->item);
+        cur = cur->next;
+	}
+}
+// 홀수노드 삭제
 void removeOddValues(Queue *q)
 {
 	/* add your code here */
+	if (q == NULL)
+        return;
+
+    int count = q->ll.size;
+
+    for (int i = 0; i < count; i++) {
+        int value = dequeue(q);//하나 꺼내고
+
+        if (value % 2 == 0)//짝수면 다시 넣기
+            enqueue(q, value);
+        //홀수면 아무것도 안 함 == 삭제됨
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -100,9 +100,32 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+//적어도 하나의 증손자 노드(great-grandchild)를 갖는 이진 트리의 모든 노드에 저장된 값을 출력하는 함수
 int hasGreatGrandchild(BTNode *node)
 {
+    int depth;
 	/* add your code here */
+    //재귀타고 쭉 내려가면서 내려갈때 카운트세고 카운트가 3일때 그노드를 출력하면 되는거아님>?
+    if (node == NULL) {
+        return 0;
+    }
+
+    int left_depth = hasGreatGrandchild(node->left);
+    int right_depth =hasGreatGrandchild(node->right);
+    
+
+    if(left_depth > right_depth){
+        depth = left_depth+1; // 자신까지 포함
+    }
+    else{
+        depth = right_depth+1;
+    }
+
+    if(depth>=3){
+        printf("%d",node->item);
+    }
+    return depth;
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

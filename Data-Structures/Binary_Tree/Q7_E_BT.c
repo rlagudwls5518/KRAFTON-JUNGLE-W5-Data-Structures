@@ -100,9 +100,32 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+//노드에서 제일 작은 값 출력?
 int smallestValue(BTNode *node)
 {
 	/* add your code here */
+    int smallest, left_smallest, right_smallest;
+
+    // 1. 종료 조건: 트리의 끝에 도달하면 비교에서 이길 수 없는 가장 큰 값을 반환합니다.
+    if (node == NULL) {
+        return INT_MAX;
+    }
+
+    // 2. 분할: 재귀적으로 왼쪽과 오른쪽 서브트리의 최소값을 찾아옵니다.
+    left_smallest = smallestValue(node->left);
+    right_smallest = smallestValue(node->right);
+    
+
+    // 3. 정복: 현재 노드의 값과, 자식들이 반환한 최소값들을 비교합니다.
+    smallest = node->item; // 일단 현재 노드 값을 최소값으로 설정
+    if (left_smallest < smallest) {
+        smallest = left_smallest;
+    }
+    if (right_smallest < smallest) {
+        smallest = right_smallest;
+    }
+    
+    
 }
 
 //////////////////////////////////////////////////////////////////////////////////

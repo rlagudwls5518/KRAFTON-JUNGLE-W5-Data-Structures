@@ -86,9 +86,51 @@ int main()
 
 ////////////////////////////////////////////////////////////////////////
 
+//6. moveMaxToFront
+//목표: 가장 큰 값을 가진 노드를 맨 앞으로 이동
+//조건: 리스트를 한 번만 순회
+
+// 연결리스트안에서 최댓값 노드를 찾아서
+// 그 노드 자체를 맨앞으로 옮겨야함
+// 값을 복사하는게 아니라 노드 자체를 움직여야함
+// 최댓값이 중간 쯤에 있어서 헤드를 건드려야 할 경우
+// 최대값이 앞에 있어서 할 일이 없을 경우 2가지?
+
+// 이중포인터로 **ptrHead
+// 그러니까 헤드포인터 자체를 바꿔야할수있으니
+// 그걸 가리키는 이중 포인터를 받는거
+
 int moveMaxToFront(ListNode **ptrHead)
 {
-    /* add your code here */
+    if (ptrHead == NULL || *ptrHead == NULL) return -1;     // 값이 비어 있다는 경우
+    if ((*ptrHead)->next == NULL) return 0;                  // 포인터가 없을 경우
+
+    ListNode *prev = NULL;
+    ListNode *cur  = *ptrHead;
+
+    // 최댓값 후보는 일단 head로 시작
+    ListNode *maxNode = *ptrHead;
+    ListNode *maxPrev = NULL;
+
+    // 한 번만 순회
+    while (cur != NULL) {
+        if (cur->item > maxNode->item) {
+            maxNode = cur;
+            maxPrev = prev;
+        }
+        prev = cur;
+        cur  = cur->next;
+    }
+
+    // 이미 맨 앞이면 할 일 없음
+    if (maxPrev == NULL) return 0;
+
+    // 떼어서 앞으로 붙이기
+    maxPrev->next = maxNode->next;
+    maxNode->next = *ptrHead;
+    *ptrHead = maxNode;
+
+    return 0;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

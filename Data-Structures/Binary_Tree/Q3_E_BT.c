@@ -98,10 +98,29 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
-int countOneChildNodes(BTNode *node)
+//이진 트리의 루트 노드(root node)에 대한 포인터를 인자로 받아, 
+//자식 노드를 정확히 하나만 가지는 노드의 개수를 반환하는 C 함수 countOneChildNodes()를 작성하세요.
+int countOneChildNodes(BTNode *root) {
+    // 기저 사례: 트리가 비어있으면 0을 반환
+    if (root == NULL) {
+        return 0;
+    }
 
-{
-    /* add your code here */
+    // 1. 먼저 왼쪽과 오른쪽 서브트리에 대해 재귀적으로 함수를 호출해
+    //    각 서브트리 내의 자식 하나인 노드 수를 계산합니다.
+    int count = countOneChildNodes(root->left) + countOneChildNodes(root->right);
+
+    // 2. 그 다음, "현재 노드(root)"가 자식을 하나만 갖는지 확인합니다.
+    // (왼쪽 자식은 있는데 오른쪽은 없거나) OR (왼쪽 자식은 없는데 오른쪽은 있거나)
+    if ((root->left != NULL && root->right == NULL) || 
+        (root->left == NULL && root->right != NULL)) 
+    {
+        // 조건에 맞으면 위에서 구한 count에 1을 더해줍니다.
+        return count + 1;
+    }
+
+    // 현재 노드가 조건에 맞지 않으면 서브트리의 결과만 반환합니다.
+    return count;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

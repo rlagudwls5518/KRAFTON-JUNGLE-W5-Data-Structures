@@ -103,9 +103,18 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
-void mirrorTree(BTNode *node)
-{
+void mirrorTree(BTNode *node){
 	/* add your code here */
+    if (node == NULL) return;
+    //왼쪽과 오른쪽 서브트리에 대해 재귀적으로 미러링 수행
+    
+    mirrorTree(node->left);
+    mirrorTree(node->right);
+
+    BTNode *temp = node->left;
+    node->left = node->right;
+    node->right = temp;
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

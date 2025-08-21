@@ -85,11 +85,31 @@ int main()
 
 ////////////////////////////////////////////////////////////////////////
 
+//7. recursiveReverse
+//목표: 재귀적으로 연결 리스트를 뒤집기
 void RecursiveReverse(ListNode **ptrHead)
 {
 	/* add your code here */
-}
+	// 재귀는 종료조건(basecase)이랑 작은 문제로 풀어나간다
+	// 리스트가 비었거나 노드가 하나뿐이면 종료
+	ListNode *first = *ptrHead; 
 
+
+	// 1. 종료 조건
+    if (first == NULL || first->next == NULL) {
+        return;
+    }
+    // 2. 나머지 리스트를 이동
+    ListNode *rest = first->next;
+    RecursiveReverse(&rest);
+
+    // 3. 현재 노드를 뒤집힌 나머지 리스트의 끝에 연결
+    first->next->next = first;
+    first->next = NULL;
+
+    // 4. 헤드 포인터 갱신
+    *ptrHead = rest;
+}
 //////////////////////////////////////////////////////////////////////////////////
 
 void printList(LinkedList *ll){

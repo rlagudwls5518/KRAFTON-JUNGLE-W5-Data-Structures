@@ -100,10 +100,29 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+//트리에 있는 모든 홀수(odd numbers)의 총합을 반환하는 재귀 C 함수 sumOfOddNodes()를 작성하세요.
 int sumOfOddNodes(BTNode *node)
-
 {
-    /* add your code here */
+    // 1. 기저 사례 (Base Case): 노드가 NULL이면 더할 값이 없으므로 0을 반환.
+    if (node == NULL) {
+        return 0;
+    }
+
+    // 2. 재귀 단계 (Recursive Step)
+    //    먼저 왼쪽과 오른쪽 서브트리의 홀수 합을 각각 재귀적으로 구해온다.
+    int sum = sumOfOddNodes(node->left) + sumOfOddNodes(node->right);
+
+    // 3. 현재 노드의 값을 확인한다.
+    //    만약 현재 노드의 값이 홀수이면, 서브트리에서 구해온 합(sum)에 현재 값을 더한다.
+    if (node->item % 2 != 0) // node->item이 홀수인지 직접 확인
+    {
+        return sum + node->item;
+    }
+    //    만약 현재 노드의 값이 짝수이면, 서브트리에서 구해온 합(sum)을 그대로 반환한다.
+    else 
+    {
+        return sum;
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////

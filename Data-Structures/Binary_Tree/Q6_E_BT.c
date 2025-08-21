@@ -103,9 +103,19 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+//이진 트리의 루트 노드에 대한 포인터와 주어진 값 m을 인자로 받아서, 트리 내에 저장된 정수 중 m보다 작은 모든 값을 출력해야 합니다.
 void printSmallerValues(BTNode *node, int m)
 {
 	/* add your code here */
+    if (node == NULL) return;
+
+    //m보다 작으면 재귀 계속 하면 되는거 아니야?
+    if(node->item < m){
+       printf("%d",node->item);  
+    }
+    printSmallerValues(node->left,m);
+    printSmallerValues(node->right,m);
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

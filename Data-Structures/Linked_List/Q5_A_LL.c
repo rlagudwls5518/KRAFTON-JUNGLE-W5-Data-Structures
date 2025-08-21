@@ -99,7 +99,10 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+//5. frontBackSplitLL
+// 목표: 연결 리스트를 앞/뒤 절반으로 나누기
+// 요구사항:
+// 원소 수가 홀수일 경우 앞 리스트가 하나 더 가짐
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
 	/* add your code here */

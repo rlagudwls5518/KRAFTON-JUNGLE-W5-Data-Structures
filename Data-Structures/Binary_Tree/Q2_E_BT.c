@@ -98,6 +98,18 @@ int maxHeight(BTNode *node)
 
 {
     /* add your code here */
+    if(node ==NULL) return -1;
+
+    // 재귀적으로 왼쪽과 오른쪽 서브 트리의 높이를 계산
+    int leftHeight = maxHeight(node->left);
+    int rightHeight = maxHeight(node->right);
+    
+    // 왼쪽과 오른쪽 서브 트리 높이 중 더 큰 값에 1을 더해 반환
+    if (leftHeight > rightHeight) {
+        return leftHeight + 1;
+    } else {
+        return rightHeight + 1;
+    }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

@@ -15,18 +15,18 @@ typedef struct _listnode
 {
 	int item;
 	struct _listnode *next;
-} ListNode;			// You should not change the definition of ListNode
+} ListNode;			
 
 typedef struct _linkedlist
 {
 	int size;
 	ListNode *head;
-} LinkedList;			// You should not change the definition of LinkedList
+} LinkedList;			
 
 
 //////////////////////// function prototypes /////////////////////////////////////
 
-// You should not change the prototype of this function
+
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2);
 
 void printList(LinkedList *ll);
@@ -43,17 +43,17 @@ int main()
 	LinkedList ll1, ll2;
 	int c, i, j;
 	c = 1;
-	//Initialize the linked list 1 as an empty linked list
+	// 1번 리스트 초기화
 	ll1.head = NULL;
 	ll1.size = 0;
 
-	//Initialize the linked list 2 as an empty linked list
+	// 2번 리스트 초기화
 	ll2.head = NULL;
 	ll2.size = 0;
 
-	printf("1: Insert an integer to the linked list 1:\n");
-	printf("2: Insert an integer to the linked list 2:\n");
-	printf("3: Create the alternate merged linked list:\n");
+	printf("1: Insert an integer to the linked list 1:\n");// 1번 리스트에 값 넣기
+	printf("2: Insert an integer to the linked list 2:\n");// 2번 리스트에 값 넣기
+	printf("3: Create the alternate merged linked list:\n");// 머지 리스트 만들기
 	printf("0: Quit:\n");
 
 	while (c != 0)
@@ -100,10 +100,38 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
-void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
-{
+//2. alternateMergeLL
+// 목표: 두 연결 리스트를 번갈아가며 첫 번째 리스트에 병합
+// 요구사항:
+// 두 번째 리스트의 노드들을 첫 번째 리스트의 사이 사이에 삽입
+// 두 연결 리스트가 주어졌을 때, 두 번째 리스트의 노드를 첫 번째 리스트의 홀수 위치에 교차 삽입.
+void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2){
     /* add your code here */
+	// 각각 첫 리스트, 둘째 리스트의 현재 노드를 가리킴
+	ListNode *cur1, *cur2;
+
+	// 임시 저장용
+	ListNode *temp;
+
+	if (ll1 == NULL || ll2 == NULL){
+		return;
+	}
+
+	// 머리 노드부터 시작
+	cur1 = ll1 -> head;
+	cur2 = ll2 -> head;
+
+	while(cur1 != NULL && cur2 != NULL){
+		temp = cur2->next;          // ll2의 현재 노드(cur2)의 다음 노드를 임시 저장
+    	cur2->next = cur1->next;    // ll2 노드(cur2)를 ll1의 현재 노드 뒤에 연결
+    	cur1->next = cur2;          // ll1 현재 노드 뒤에 ll2 노드를 삽입
+
+    	cur1 = cur2->next;          // ll1의 다음 위치로 이동 (cur2 바로 뒤)
+    	cur2 = temp;                // ll2의 다음 위치로 이동
+	}
+
+	// ll2의 머리 노드를 이동
+	ll2 -> head = cur2;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

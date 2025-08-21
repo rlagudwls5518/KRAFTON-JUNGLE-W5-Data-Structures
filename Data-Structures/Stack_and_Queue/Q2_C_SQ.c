@@ -114,11 +114,48 @@ int main()
 void createStackFromLinkedList(LinkedList *ll, Stack *s)
 {
     /* add your code here */
-}
+	if(ll == NULL || s == NULL)return;
 
+	ListNode *cur = ll->head;
+    while (cur != NULL) {
+        push(s, cur->item);
+        cur = cur->next;
+	}
+}
+// 짝수 값만 가지는 노드 삭제
 void removeEvenValues(Stack *s)
 {
 	/* add your code here */
+	//스택이 비었는지 확인
+	//스택 전체 for문으로 짝수인지확인
+	//짝수면 pop하고 이전노드연결
+	//노드 옮기기
+
+	if (s == NULL || isEmptyStack(s)) return;
+
+    Stack temp;
+
+    temp.ll.head = NULL;
+    temp.ll.size = 0;
+
+    int x;
+    // 1) 원래 스택에서 pop 하면서 홀수만 temp에 push
+    while (!isEmptyStack(s)) {
+        pop(s);              // top에서 하나 꺼냄
+        if (x % 2 != 0) push(&temp, x); // 홀수만 보관
+    }
+
+    // 2) temp에서 다시 pop → s에 push (순서 복원)
+    while (!isEmptyStack(&temp)) {
+        pop(&temp);
+        push(s, x);
+    }
+	
+
+	//구조체 포인터를 내가모르네
+
+	
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

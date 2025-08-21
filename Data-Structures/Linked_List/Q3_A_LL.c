@@ -84,11 +84,34 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+//3. moveOddItemsToBackLL
+//목표: 연결 리스트에서 홀수를 모두 뒤쪽으로 이동
 void moveOddItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
-}
+	if(ll == NULL || ll->size == 0) return; //구조체 포인터가 없거나 리스트가 아예 안만들어 졌으면 오류보냄
+	int n = ll->size; 	// 처음 노드 개수 저장
+	int index = 0;		// 현재 검사할 위치
+	int count = 0;	// 지금까지 검사한 개수
 
+	while(n > count){	//반복문을 도는데 지금까지 검사한 갯수가 처음 노드갯수를 넘지 않아야 한다 
+
+		ListNode* node = findNode(ll, index); // 현재 노드를 찾아
+
+		if(node->item % 2 != 0){ // 만약 찾은 노드가 홀수라면 
+			int value = node->item; // 값은 일단 저장해두고
+			removeNode(ll, index); //  연결리스트는 제거
+			// 만약에 첫번째 인덱스가 홀수라서 빼야할때 헤드포인터는 옮겨줘야 되지않나?
+			// removeNode 알아서 지우고 옮겨준다 
+			insertNode(ll, ll->size, value); // 값을 리스트 뒤에 삽입
+		}
+
+		else{
+			index++; // 짝수면 인덱스 이동
+		}
+		count++;	// 매 회전마다 '한 개 검사 완료' 표시
+	}
+
+}
 ///////////////////////////////////////////////////////////////////////////////////
 
 void printList(LinkedList *ll){

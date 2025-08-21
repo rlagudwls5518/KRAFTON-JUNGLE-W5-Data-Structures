@@ -10,21 +10,21 @@ Purpose: Implementing the required functions for Question 1 */
 #include <stdlib.h>
 
 //////////////////////////////////////////////////////////////////////////////////
-typedef struct _btnode{
-	int item;
-	struct _btnode *left;
-	struct _btnode *right;
+typedef struct _btnode{//이진트리데이터와 왼쪽 화살표, 오른쪽화살표
+	int item;//노드에 저장될 데이터
+	struct _btnode *left;//왼쪽 자식 노드를 가리킴
+	struct _btnode *right;//오른쪽 자식 노드를 가리킴
 } BTNode;   // You should not change the definition of BTNode
 
 /////////////////////////////////////////////////////////////////////////////////
 
-typedef struct _stackNode{
-    BTNode *btnode;
-    struct _stackNode *next;
+typedef struct _stackNode{//스택간의 노드
+    BTNode *btnode; // 스택에 저장할 데이터 (이진트리의 주소(포인터)를 가리킵니다)
+    struct _stackNode *next;//스택의 다음 노드를 가리키는 포인터
 }StackNode;
 
 typedef struct _stack{
-    StackNode *top;
+    StackNode *top;//최근에 추가된 노드
 }Stack;
 
 ///////////////////////// function prototypes ////////////////////////////////////
@@ -114,18 +114,37 @@ int main()
 //////////////////////////////////////////////////////////////////////////////////
 
 int identical(BTNode *tree1, BTNode *tree2)
-
 {
-   /* add your code here */
+    // 1. 두 트리(서브트리)가 모두 비어있으면 동일한 것으로 간주 (기저 사례)
+    if (tree1 == NULL && tree2 == NULL)
+    {
+        return 1; // true
+    }
+
+    // 2. 두 트리(서브트리)가 모두 비어있지 않은 경우
+    if (tree1 != NULL && tree2 != NULL)
+    {
+        // 현재 노드의 값이 같고, 왼쪽 서브트리와 오른쪽 서브트리가 모두 동일해야 함
+        if (tree1->item == tree2->item &&
+            identical(tree1->left, tree2->left) &&
+            identical(tree1->right, tree2->right))
+        {
+            return 1; // true
+        }
+    }
+    
+    // 3. 위의 모든 경우에 해당하지 않으면 (한쪽만 비어있거나, 값이 다른 경우)
+    // 두 트리는 동일하지 않음
+    return 0; // false
 }
 
 /////////////////////////////////////////////////////////////////////////////////
 
 BTNode *createBTNode(int item){
-    BTNode *newNode = malloc(sizeof(BTNode));
-    newNode->item = item;
-    newNode->left = NULL;
-    newNode->right = NULL;
+    BTNode *newNode = malloc(sizeof(BTNode));//새 노드 할당받고
+    newNode->item = item;//함수 인자로 온 데이터 받고
+    newNode->left = NULL;//왼쪽 자식 포인터 초기화
+    newNode->right = NULL;//오른쪽 자식 포인터 초기화
     return newNode;
 }
 
@@ -140,13 +159,14 @@ BTNode *createTree()
     int item;
 
     stk.top = NULL;
-    root = NULL;
+    root = NULL;// 루트포인터를 NULL로 초기화
 
     printf("Input an integer that you want to add to the binary tree. Any Alpha value will be treated as NULL.\n");
     printf("Enter an integer value for the root: ");
+    // 노드 값을 입력을 받음
     if(scanf("%d",&item) > 0)
     {
-        root = createBTNode(item);
+        root = createBTNode(item); //루트 노드 생성
         push(&stk,root);
     }
     else
@@ -154,14 +174,14 @@ BTNode *createTree()
         scanf("%c",&s);
     }
 
-    while((temp =pop(&stk)) != NULL)
+    while((temp = pop(&stk)) != NULL)
     {
 
         printf("Enter an integer value for the Left child of %d: ", temp->item);
 
         if(scanf("%d",&item)> 0)
         {
-            temp->left = createBTNode(item);
+            temp->left = createBTNode(item);//노드에 왼쪽자식 값을 입력받음
         }
         else
         {
@@ -171,13 +191,14 @@ BTNode *createTree()
         printf("Enter an integer value for the Right child of %d: ", temp->item);
         if(scanf("%d",&item)>0)
         {
-            temp->right = createBTNode(item);
+            temp->right = createBTNode(item);//오른쪽 자식 값을 입력받음
         }
         else
         {
             scanf("%c",&s);
         }
-
+        //오른쪽을 먼저 넣고 왼쪽을 나중에 넣음->왼쪽노드가 top에 위치
+        //그래서 왼쪽 서브트리부터 순서대로 완성
         if(temp->right != NULL)
             push(&stk,temp->right);
         if(temp->left != NULL)
